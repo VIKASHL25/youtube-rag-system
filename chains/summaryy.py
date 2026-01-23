@@ -1,27 +1,26 @@
 from langchain_core.prompts import ChatPromptTemplate
 
 def generate_summary(llm, docs, language: str):
-    """
-    LangChain 1.2.3 compliant summarization
-    """
 
-    text = "\n\n".join(doc.page_content for doc in docs)
+
+    text="\n\n".join(doc.page_content for doc in docs)
 
     prompt = ChatPromptTemplate.from_template(
-        """
-        You are an expert summarizer.
+    """
+    Role: You are a Senior Intelligence Analyst and Communications Expert.
+    
+    Task: Distill the provided content into a high-impact executive summary in {language}.
+    
+    Requirements:
+    - Narrative Synthesis: Don't just list facts; connect the dots to explain the 'why' behind the content.
+    - Architectural Clarity: Use professional markdown headings and tiered bullet points for readability.
+    - Key Insights: Identify the most critical takeaways or strategic implications.
+    - Final Synthesis: Conclude with a definitive summary statement that encapsulates the core message.
 
-        Summarize the following content in {language}.
-        Use:
-        - Headings
-        - Bullet points
-        - Clear structure
-        - Conclusion
-
-        Content:
-        {text}
-        """
-    )
+    Content for Analysis:
+    {text}
+    """
+)
 
     messages=prompt.format_messages(
         language=language,
